@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutureFlow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+#stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%, rgba(0,229,255,0.15), transparent 30%),
+radial-gradient(circle at 80% 30%, rgba(168,85,247,0.15), transparent 30%),
+radial-gradient(circle at 50% 80%, rgba(0,229,255,0.15), transparent 30%),
+#050816;
+}
+
+/* NAVIGATION */
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(5,8,22,0.85);
+backdrop-filter:blur(15px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+background:linear-gradient(90deg,#00e5ff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:0.95rem;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00e5ff;
+}
+
+/* HERO SECTION */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:5rem;
+background:linear-gradient(90deg,#00e5ff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+max-width:800px;
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.hero button{
+margin-top:35px;
+padding:16px 35px;
+border:none;
+border-radius:40px;
+background:#00e5ff;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.hero button:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px #00e5ff;
+}
+
+/* GENERAL SECTIONS */
+section{
+padding:120px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:60px;
+background:linear-gradient(90deg,#00e5ff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* DASHBOARD */
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.dashboard-card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:0.3s;
+}
+
+.dashboard-card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px rgba(0,229,255,0.3);
+}
+
+.dashboard-card h2{
+font-size:2rem;
+margin-bottom:10px;
+}
+
+/* INPUT STYLE (für später) */
+input, textarea, select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:10px;
+border:none;
+border-radius:10px;
+background:#111827;
+color:white;
+outline:none;
+}
+
+button.action{
+background:#00e5ff;
+color:black;
+padding:12px 20px;
+border:none;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.result{
+margin-top:15px;
+padding:15px;
+background:#111827;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">FutureFlow</div>
+
+<ul>
+<li><a href="#dashboard">Home</a></li>
+<li><a href="#briefe">Briefe</a></li>
+<li><a href="#entscheidung">Entscheidungen</a></li>
+<li><a href="#kosten">Kosten</a></li>
+<li><a href="#twin">Digital Twin</a></li>
+<li><a href="#reise">Reisen</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<h1>FutureFlow</h1>
+
+<p>
+Eine futuristische Plattform, die dir hilft,
+deine Zukunft zu planen, Entscheidungen zu treffen,
+Kosten zu verstehen und dein Leben zu analysieren.
+</p>
+
+<button onclick="document.getElementById('dashboard').scrollIntoView()">
+Zukunft entdecken
+</button>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+
+<h2 class="section-title">Deine Zukunftswerkzeuge</h2>
+
+<div class="dashboard">
+
+<div class="dashboard-card">
+<h2>📬</h2>
+<h3>Zukunftsbriefe</h3>
+<p>Schreibe Nachrichten an dein zukünftiges Ich.</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🧭</h2>
+<h3>Entscheidungen</h3>
+<p>Finde den besten Weg für deine Zukunft.</p>
+</div>
+
+<div class="dashboard-card">
+<h2>💰</h2>
+<h3>Kosten</h3>
+<p>Sieh, wie viel dein Alltag wirklich kostet.</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🤖</h2>
+<h3>Digital Twin</h3>
+<p>Analysiere dein Verhalten und deine Gewohnheiten.</p>
+</div>
+
+<div class="dashboard-card">
+<h2>✈️</h2>
+<h3>Reisefinder</h3>
+<p>Finde Orte passend zu deiner Stimmung.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+ZUKUNFTSBRIEFE
+========================= -->
+<section id="briefe">
+
+<h2 class="section-title">📬 Zukunftsbriefe</h2>
+
+<div class="card">
+
+<h3>Schreibe an dein zukünftiges Ich</h3>
+
+<textarea id="briefText" rows="6" placeholder="Schreibe deinen Brief..."></textarea>
+
+<label>Öffnen in:</label>
+<select id="briefTime">
+<option value="1">1 Jahr</option>
+<option value="3">3 Jahre</option>
+<option value="5">5 Jahre</option>
+<option value="10">10 Jahre</option>
+</select>
+
+<button class="action" onclick="saveBrief()">Brief speichern</button>
+
+<div class="result" id="briefResult"></div>
+
+</div>
+</section>
+
+
+<!-- =========================
+ENTSCHEIDUNGEN
+========================= -->
+<section id="entscheidung">
+
+<h2 class="section-title">🧭 Entscheidungsnavigator</h2>
+
+<div class="card">
+
+<h3>Vergleiche zwei Optionen</h3>
+
+<input id="optionA" placeholder="Option A (z.B. Gymnasium)">
+<input id="optionB" placeholder="Option B (z.B. Ausbildung)">
+
+<label>Wie wichtig ist Sicherheit? (0–10)</label>
+<input type="number" id="safe" min="0" max="10">
+
+<label>Wie wichtig ist Geld? (0–10)</label>
+<input type="number" id="money" min="0" max="10">
+
+<label>Wie wichtig ist Freiheit? (0–10)</label>
+<input type="number" id="freedom" min="0" max="10">
+
+<button class="action" onclick="calculateDecision()">Berechnen</button>
+
+<div class="result" id="decisionResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+KOSTENRECHNER
+========================= -->
+<section id="kosten">
+
+<h2 class="section-title">💰 Alltagskosten</h2>
+
+<div class="card">
+
+<h3>Was gibst du monatlich aus?</h3>
+
+<input type="number" id="coffee" placeholder="Kaffee (€)">
+<input type="number" id="food" placeholder="Fast Food (€)">
+<input type="number" id="subscriptions" placeholder="Abos (€)">
+<input type="number" id="shopping" placeholder="Shopping (€)">
+
+<button class="action" onclick="calcCosts()">Berechnen</button>
+
+<div class="result" id="costResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+JAVASCRIPT START
+========================= -->
+<script>
+
+// =========================
+// ZUKUNFTSBRIEF SPEICHERN
+// =========================
+function saveBrief(){
+
+let text = document.getElementById("briefText").value;
+let time = document.getElementById("briefTime").value;
+
+if(text.trim() === ""){
+document.getElementById("briefResult").innerHTML = "Bitte schreibe einen Brief.";
+return;
+}
+
+document.getElementById("briefResult").innerHTML =
+"📦 Dein Brief wurde gespeichert!<br><br>" +
+"Er wird in <b>" + time + " Jahren</b> geöffnet.";
+
+}
+
+
+// =========================
+// ENTSCHEIDUNGS-LOGIK
+// =========================
+function calculateDecision(){
+
+let a = document.getElementById("optionA").value || "Option A";
+let b = document.getElementById("optionB").value || "Option B";
+
+let safe = Number(document.getElementById("safe").value);
+let money = Number(document.getElementById("money").value);
+let freedom = Number(document.getElementById("freedom").value);
+
+// einfache KI-Logik (für Schule perfekt)
+
+let scoreA = safe + freedom;
+let scoreB = money + freedom;
+
+let result =
+(scoreA > scoreB)
+? "👉 Empfehlung: <b>" + a + "</b>"
+: "👉 Empfehlung: <b>" + b + "</b>";
+
+document.getElementById("decisionResult").innerHTML = result;
+
+}
+
+
+// =========================
+// KOSTENRECHNER
+// =========================
+function calcCosts(){
+
+let coffee = Number(document.getElementById("coffee").value);
+let food = Number(document.getElementById("food").value);
+let sub = Number(document.getElementById("subscriptions").value);
+let shop = Number(document.getElementById("shopping").value);
+
+let monthly = coffee + food + sub + shop;
+let yearly = monthly * 12;
+let tenYears = yearly * 10;
+
+document.getElementById("costResult").innerHTML =
+"📊 Monatlich: <b>" + monthly + " €</b><br>" +
+"📅 Jährlich: <b>" + yearly + " €</b><br>" +
+"🚀 10 Jahre: <b>" + tenYears + " €</b><br><br>" +
+"💡 Das entspricht ungefähr " + Math.round(tenYears / 2000) + " Urlaubsreisen.";
+
+}
+
+</script>
+
+<!-- =========================
+DIGITAL TWIN
+========================= -->
+<section id="twin">
+
+<h2 class="section-title">🤖 Digital Twin</h2>
+
+<div class="card">
+
+<h3>Analysiere dein aktuelles Leben</h3>
+
+<label>Schlaf pro Nacht (Stunden)</label>
+<input type="number" id="sleep">
+
+<label>Lernzeit pro Tag (Stunden)</label>
+<input type="number" id="study">
+
+<label>Bildschirmzeit (Stunden)</label>
+<input type="number" id="screen">
+
+<button class="action" onclick="calcTwin()">Analysieren</button>
+
+<div class="result" id="twinResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+REISEFINDER
+========================= -->
+<section id="reise">
+
+<h2 class="section-title">✈️ Reisefinder</h2>
+
+<div class="card">
+
+<h3>Wie möchtest du dich fühlen?</h3>
+
+<select id="mood">
+<option value="adventure">Abenteuer</option>
+<option value="relax">Ruhe</option>
+<option value="cyber">Cyberpunk</option>
+<option value="nature">Natur</option>
+<option value="luxury">Luxus</option>
+</select>
+
+<button class="action" onclick="findTravel()">Finden</button>
+
+<div class="result" id="travelResult"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+FOOTER
+========================= -->
+<footer>
+Projekt von Lynn | Klasse 10c
+</footer>
+
+
+<!-- =========================
+JAVASCRIPT (TEIL 3)
+========================= -->
+
+<script>
+
+// =========================
+// DIGITAL TWIN ANALYSE
+// =========================
+function calcTwin(){
+
+let sleep = Number(document.getElementById("sleep").value);
+let study = Number(document.getElementById("study").value);
+let screen = Number(document.getElementById("screen").value);
+
+let health = 0;
+
+// einfache Logik
+health += sleep * 10;
+health += study * 8;
+health -= screen * 6;
+
+let msg = "";
+
+if(health > 120){
+msg = "🟢 Dein Digital Twin ist sehr stabil und gesund.";
+}
+else if(health > 70){
+msg = "🟡 Dein Lebensstil ist okay, aber verbesserbar.";
+}
+else{
+msg = "🔴 Achtung: Dein Digital Twin zeigt Belastung.";
+}
+
+document.getElementById("twinResult").innerHTML =
+"📊 Score: " + health + "<br>" + msg;
+
+}
+
+
+// =========================
+// REISEFINDER
+// =========================
+function findTravel(){
+
+let mood = document.getElementById("mood").value;
+
+let result = "";
+
+if(mood === "adventure"){
+result = "🌍 Island, Peru, Neuseeland";
+}
+else if(mood === "relax"){
+result = "🏝 Malediven, Bali, Griechenland";
+}
+else if(mood === "cyber"){
+result = "🌆 Tokio, Seoul, Singapur";
+}
+else if(mood === "nature"){
+result = "🌲 Kanada, Norwegen, Schweiz";
+}
+else if(mood === "luxury"){
+result = "💎 Dubai, Monaco, Paris";
+}
+
+document.getElementById("travelResult").innerHTML =
+"✈️ Empfehlungen: <b>" + result + "</b>";
+
+}
+
+</script>
+
+
+<!-- =========================
+STARS ANIMATION
+========================= -->
+<script>
+
+// einfache Stern-Animation
+const stars = document.getElementById("stars");
+
+for(let i=0;i<80;i++){
+let star = document.createElement("div");
+star.style.position = "absolute";
+star.style.width = "2px";
+star.style.height = "2px";
+star.style.background = "white";
+star.style.top = Math.random()*100 + "%";
+star.style.left = Math.random()*100 + "%";
+star.style.opacity = Math.random();
+
+stars.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
